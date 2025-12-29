@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriculture Blog</title>
+
+<style>
+  /* BLOG PAGE SAFE CSS (WON'T AFFECT OTHER PAGES) */
+.blog-wrapper {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px 0;
+}
+
+.blog-hero img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.blog-section {
+    background: #fff;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.blog-title {
+    text-align: center;
+    color: #2d5a27;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.blog-heading {
+    text-align: center;
+    color: #2d5a27;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.blog-text {
+    text-align: center;
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .blog-title { font-size: 24px; }
+    .blog-heading { font-size: 19px; }
+    .blog-text { font-size: 15px; }
+}
+/* ================= PAGE LOADER ================= */
+#loader{
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #0c3b1f, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.loader-content{
+  text-align: center;
+  color: #9dff6c;
+  animation: fadeIn 1.2s ease;
+}
+
+.loader-content h1{
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: glow 1.5s infinite alternate;
+}
+
+.loader-content p{
+  font-size: 1.1rem;
+  color: #d9ffd9;
+  margin-bottom: 25px;
+}
+
+/* Loader bar */
+.loader-bar{
+  width: 220px;
+  height: 6px;
+  background: #1b3b1a;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar::after{
+  content: "";
+  position: absolute;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: #9dff6c;
+  animation: loadingMove 1.2s infinite;
+}
+
+/* Animations */
+@keyframes loadingMove{
+  from{ left: -40%; }
+  to{ left: 100%; }
+}
+
+@keyframes fadeIn{
+  from{ opacity: 0; transform: scale(0.9); }
+  to{ opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow{
+  from{ text-shadow: 0 0 10px #9dff6c; }
+  to{ text-shadow: 0 0 30px #9dff6c; }
+}
+
+/* Mobile fix */
+@media(max-width:768px){
+  .loader-content h1{
+    font-size: 2.2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header-placeholder"></div>
+
+<!-- PAGE LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <h1>🌱 AGRICULTURE</h1>
+    <p>Loading Smart Agriculture Industry...</p>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+
+<div class="blog-wrapper">
+
+    <div class="blog-hero">
+        <img src="agri1.webp" alt="Agriculture Image" height="250px"; width="250px">
+    </div>
+
+    <div class="blog-section">
+        <h1 class="blog-title">Agriculture Blog</h1>
+        <p class="blog-text">Explore insights, trends, and innovations in modern farming practices.</p>
+    </div>
+
+    <div class="blog-section">
+        <h2 class="blog-heading">🌾 Sustainable Farming</h2>
+        <p class="blog-text">Learn about organic farming, soil care, and water-saving techniques.</p>
+    </div>
+
+    <div class="blog-section">
+        <h2 class="blog-heading">🚜 Smart Agriculture</h2>
+        <p class="blog-text">Discover how drones and smart sensors are improving farming.</p>
+    </div>
+
+    <div class="blog-section">
+        <h2 class="blog-heading">🌱 Crop Care Tips</h2>
+        <p class="blog-text">Best practices for crop rotation, fertilizers, and pest control.</p>
+    </div>
+
+    <div class="blog-section">
+        <h2 class="blog-heading">📰 Latest Agriculture News</h2>
+        <p class="blog-text">Updates on market prices, government schemes, and global trends.</p>
+    </div>
+
+    <div class="blog-section">
+        <h2 class="blog-heading">👨‍🌾 Farmer Stories</h2>
+        <p class="blog-text">Real stories of farmers using modern methods to succeed.</p>
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>    
+
+<script>
+  // Load header
+  fetch('header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+
+      // Header Interactions
+      const menuBtn = document.querySelector('.menu-btn');
+      const homeArrow = document.querySelector('.home-link span');
+
+      menuBtn?.addEventListener('click', () => {
+        document.getElementById('navBar').classList.toggle('active');
+      });
+
+      homeArrow?.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const li = event.target.closest('li');
+        li.classList.toggle('show-submenu');
+      });
+    });
+
+  // Load footer
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+
+      // Subscribe button JS (after footer is loaded)
+      const subscribeBtn = document.getElementById('subscribeButton');
+      const emailInput = document.getElementById('newsletterEmail');
+      const emailError = document.getElementById('emailError');
+
+      subscribeBtn?.addEventListener('click', function(e) {
+        const email = emailInput.value.trim();
+        const valid = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+        if (valid.test(email)) {
+          // Redirect to 404error.html only if email is valid
+          window.location.href = '404.html';
+        } else {
+          e.preventDefault();
+          emailError.style.display = 'block';
+          emailInput.style.border = '2px solid #ff7a00';
+        }
+      });
+
+      emailInput?.addEventListener('input', function() {
+        emailError.style.display = 'none';
+        emailInput.style.border = 'none';
+      });
+    });
+
+  // Animate service boxes on scroll
+  const serviceBoxes = document.querySelectorAll('.service-box');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting){
+        entry.target.style.animation = `fadeInUp 0.8s forwards`;
+        entry.target.style.animationDelay = `${index * 0.2}s`;
+      }
+    });
+  }, {threshold:0.2});
+  serviceBoxes.forEach(box => observer.observe(box));
+
+  function loading(){
+    document.body.style.overflow = "hidden";
+
+    setTimeout(() => {
+      const loader = document.getElementById("loader");
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+      document.body.style.overflow = "auto";
+    }, 1500); // loader duration
+  }
+
+  window.addEventListener("load", loading);
+</script>
+
+</body>
+</html>
